@@ -16,7 +16,25 @@ For **Part 1**, I used a dictionary to map colours to their relative "positions"
 
 For **Part 2**, the maximal distance will be obtained by considering the lights in "reverse" order, e.g. ```rybgyo```.  So I first calculate counts of each light, then use those counts to construct a string with appropriate duplications and then pass that to the solution for **Part 1**. Again, there was a bit of refactoring to expose the Part 1 solution nicely -- will need to consider this for later days. 
 
+## Day 3
 
+Parse the input into an array of 1s and 0s. 
+
+For **Part 1** find the width of the forest. For each cell in the forest, check all possible squares with that cell as origin -- width of the forest gives us a max size. Check involves summing all corners, e.g.
+
+* (x,y)
+* (x+w,y)
+* (x,y+w)
+* (x+w,y+w)
+
+For **Part 2**, the square check is more complex.  For each width, we iterate over potential rotations and check whether a rotation yields a square. The coordinates here are:
+
+* (x,y)
+* (x+w-r,y+r)
+* (x+w-2r,y+w)
+* (x-r,y+w-r)
+
+A gotcha here was that I was using a list of lists to represent the forest and relied on ```IndexError``` to catch out of bounds. But of course Python allows negative indexing, so we needed an extra check. This is not a particularly  efficient solution! 
 
 
 
