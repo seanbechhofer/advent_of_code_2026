@@ -4,21 +4,15 @@ import argparse
 
 class Problem:
 
-    def __init__(self):
+    def __init__(self, stuff):
         pass
 
-    def compute_1(self, input):
+    def compute_1(self):
         output = ["Not implemented"]
-        for i in input:
-            # Do something with the input
-            pass
         return output
 
-    def compute_2(self, input):
+    def compute_2(self):
         output = ["Not implemented"]
-        for i in input:
-            # Do something with the input
-            pass
         return output
     
 def main():
@@ -29,14 +23,14 @@ def main():
     logging.basicConfig( level=args.logging.upper() )
     logging.info( 'Logging now setup.' )
 
-    p = Problem()
     stuff = []
     for i in sys.stdin:
         stuff.append(i.strip())
-    result = p.compute_1(stuff)
+    p = Problem(stuff)
+    result = p.compute_1()
     for r in result:
         print(f"Part 1: {r}")
-    result = p.compute_2(stuff)
+    result = p.compute_2()
     for r in result:
         print(f"Part 2: {r}")
 
