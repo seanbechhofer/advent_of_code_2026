@@ -36,6 +36,12 @@ For **Part 2**, the square check is more complex.  For each width, we iterate ov
 
 A gotcha here was that I was using a list of lists to represent the forest and relied on ```IndexError``` to catch out of bounds. But of course Python allows negative indexing, so we needed an extra check. This is not a particularly  efficient solution! 
 
+## Day 4
+
+For **Part 1**, a minimal pattern will only contain the characters required. Generate possible batterns and brute force it. This works for Part 1. 
+
+For **Part 2** I tried search, but realised pretty soon that the search space is just too big, even allowing for pruning the tree where we know what the character is. Spent a while banging my head against it, then realised (next morning), that we don't need to find the solution, just know that the solution exists. So for successive lengths i, we chunk the string into i-length parts and check whether all the characters at the same offset in those chunks are either the same or question marks. If they're not, then there isn't a solution with that length. 
+
 
 
 
