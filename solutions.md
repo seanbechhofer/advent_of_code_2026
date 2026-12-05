@@ -42,6 +42,11 @@ For **Part 1**, a minimal pattern will only contain the characters required. Gen
 
 For **Part 2** I tried search, but realised pretty soon that the search space is just too big, even allowing for pruning the tree where we know what the character is. Spent a while banging my head against it, then realised (next morning), that we don't need to find the solution, just know that the solution exists. So for successive lengths i, we chunk the string into i-length parts and check whether all the characters at the same offset in those chunks are either the same or question marks. If they're not, then there isn't a solution with that length. 
 
+## Day 5
 
+**Part 1** is straightforward, but I perhaps over-engineered this one, implementing a bunch of classes representing operations. 
 
+For **Part 2**, keep a set of all numbers that can be produced. Loop round, applying each operation to each number and adding to the collection if it's not there. Stop when you've been through a cycle without adding a number.
+
+First incorrect submission of the year -- messed up the edge case (checking for < 9999 rather than <=9999).
 
