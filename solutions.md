@@ -71,4 +71,8 @@ For **Part 2**, the instructions are a bit cryptic, but my assumption is that we
 
 **Part 1** Easily done with a while loop and some string slicing. 
 
+## Day 9
 
+**Part 1**. Every trace is in two directions. Obstructions are fixed -- a damaged trace was a trace not an obstruction. 
+
+Check neighbours, fill in as necessary and iterate until no change. 
