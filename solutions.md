@@ -34,7 +34,7 @@ For **Part 2**, the square check is more complex.  For each width, we iterate ov
 * (x+w-2r,y+w)
 * (x-r,y+w-r)
 
-A gotcha here was that I was using a list of lists to represent the forest and relied on ```IndexError``` to catch out of bounds. But of course Python allows negative indexing, so we needed an extra check. This is not a particularly  efficient solution! 
+A gotcha here was that I was using a list of lists to represent the forest and relied on ```IndexError``` to catch out of bounds. But of course Python allows negative indexing, so we needed an extra check. I caught this with the given test data. This is not a particularly  efficient solution! 
 
 ## Day 4
 
@@ -49,4 +49,26 @@ For **Part 2** I tried (breadth first) search, but realised pretty soon that the
 For **Part 2**, we keep a set of all numbers that can be produced. Loop round, applying each operation to all numbers produced do far and adding to the collection if if the result is not there. Stop when you've been through a cycle without adding a number, and then return the sum
 
 This was the first incorrect submission of the year -- I messed up the edge case, checking for ```< 9999```` rather than ```<=9999``` to ensure all results are four digits or less. Doh!
+
+## Day 6
+
+For **Part 1**, build a dictionary of all connections. Need to add them both ways. Then find the edges and remove them --  they will be all the lights with less than 4 connections. 
+Repeat until there is only one left. 
+
+**Part 2**
+
+First get the lights into a grid. 
+
+Part 1 gives you a way of finding concentric circles. If we can align these, we get the grid. 
+
+## Day 7
+
+**Part 1**. Build a dependency graph, then use depth-first traversal to construct a list and use that to calculate the location. Again, perhaps a bit of over-engineering in building classes to support the task. 
+
+For **Part 2**, the instructions are a bit cryptic, but my assumption is that we use the locations of things to draw a map that will have a big X on it. 
+
+## Day 8
+
+**Part 1** Easily done with a while loop and some string slicing. 
+
 
